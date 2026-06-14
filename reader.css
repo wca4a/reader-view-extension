@@ -1,0 +1,237 @@
+html.__reader_view_active,
+html.__reader_view_active body {
+  overflow: hidden !important;
+}
+
+#__reader_view_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --rv-bg: #ffffff;
+  --rv-fg: #1a1a1a;
+  --rv-muted: #6b6b6b;
+  --rv-accent: #2b6cb0;
+  --rv-rule: rgba(0, 0, 0, 0.1);
+  --rv-tb-bg: rgba(250, 250, 250, 0.92);
+  background: var(--rv-bg);
+  color: var(--rv-fg);
+}
+
+#__reader_view_overlay[data-theme="sepia"] {
+  --rv-bg: #f4ecd8;
+  --rv-fg: #3b3326;
+  --rv-muted: #7c6f57;
+  --rv-accent: #9a6b34;
+  --rv-rule: rgba(90, 70, 40, 0.18);
+  --rv-tb-bg: rgba(244, 236, 216, 0.94);
+}
+
+#__reader_view_overlay[data-theme="dark"] {
+  --rv-bg: #1b1b1d;
+  --rv-fg: #e4e4e6;
+  --rv-muted: #9a9a9e;
+  --rv-accent: #6cb2ff;
+  --rv-rule: rgba(255, 255, 255, 0.14);
+  --rv-tb-bg: rgba(32, 32, 35, 0.94);
+}
+
+/* Toolbar */
+#__reader_view_overlay .rv-toolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: var(--rv-tb-bg);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--rv-rule);
+  z-index: 2;
+}
+
+#__reader_view_overlay .rv-tb-group {
+  display: flex;
+  gap: 4px;
+}
+
+#__reader_view_overlay .rv-btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  font: 500 14px/1 -apple-system, system-ui, sans-serif;
+  color: var(--rv-fg);
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--rv-rule);
+  background: transparent;
+  transition: background 0.12s ease, transform 0.08s ease;
+  user-select: none;
+}
+
+#__reader_view_overlay .rv-btn:hover {
+  background: var(--rv-rule);
+}
+#__reader_view_overlay .rv-btn:active {
+  transform: scale(0.94);
+}
+
+#__reader_view_overlay .rv-icon {
+  min-width: 38px;
+  text-align: center;
+}
+
+#__reader_view_overlay .rv-swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+}
+#__reader_view_overlay .rv-light { background: #ffffff; border-color: #d0d0d0; }
+#__reader_view_overlay .rv-sepia { background: #f4ecd8; border-color: #d8c9a5; }
+#__reader_view_overlay .rv-dark { background: #1b1b1d; border-color: #444; }
+
+#__reader_view_overlay .rv-close {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* Article */
+#__reader_view_overlay .rv-article {
+  --rv-size: 20px;
+  --rv-width: 680px;
+  max-width: var(--rv-width);
+  margin: 0 auto;
+  padding: 48px 24px 160px;
+  font-size: var(--rv-size);
+  line-height: 1.6;
+}
+
+#__reader_view_overlay[data-font="serif"] .rv-content,
+#__reader_view_overlay[data-font="serif"] .rv-title {
+  font-family: Georgia, "Times New Roman", "Iowan Old Style", serif;
+}
+#__reader_view_overlay[data-font="sans"] .rv-content,
+#__reader_view_overlay[data-font="sans"] .rv-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+#__reader_view_overlay .rv-title {
+  font-size: 1.9em;
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+#__reader_view_overlay .rv-meta {
+  color: var(--rv-muted);
+  font-size: 0.8em;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rv-rule);
+  font-family: -apple-system, system-ui, sans-serif;
+}
+
+#__reader_view_overlay .rv-content {
+  word-wrap: break-word;
+}
+
+#__reader_view_overlay .rv-content p {
+  margin: 0 0 1.1em;
+}
+
+#__reader_view_overlay .rv-content h1,
+#__reader_view_overlay .rv-content h2,
+#__reader_view_overlay .rv-content h3,
+#__reader_view_overlay .rv-content h4 {
+  line-height: 1.3;
+  margin: 1.6em 0 0.5em;
+  font-weight: 700;
+}
+#__reader_view_overlay .rv-content h2 { font-size: 1.4em; }
+#__reader_view_overlay .rv-content h3 { font-size: 1.2em; }
+
+#__reader_view_overlay .rv-content a {
+  color: var(--rv-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#__reader_view_overlay .rv-content img,
+#__reader_view_overlay .rv-content video,
+#__reader_view_overlay .rv-content iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.4em auto;
+  border-radius: 6px;
+}
+
+#__reader_view_overlay .rv-content figure {
+  margin: 1.4em 0;
+}
+#__reader_view_overlay .rv-content figcaption {
+  font-size: 0.8em;
+  color: var(--rv-muted);
+  text-align: center;
+  margin-top: 0.5em;
+}
+
+#__reader_view_overlay .rv-content blockquote {
+  margin: 1.2em 0;
+  padding: 0.2em 0 0.2em 1.2em;
+  border-left: 3px solid var(--rv-accent);
+  color: var(--rv-muted);
+  font-style: italic;
+}
+
+#__reader_view_overlay .rv-content pre {
+  background: var(--rv-rule);
+  padding: 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.85em;
+  line-height: 1.45;
+}
+#__reader_view_overlay .rv-content code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+#__reader_view_overlay .rv-content p code,
+#__reader_view_overlay .rv-content li code {
+  background: var(--rv-rule);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+#__reader_view_overlay .rv-content ul,
+#__reader_view_overlay .rv-content ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.5em;
+}
+#__reader_view_overlay .rv-content li {
+  margin-bottom: 0.4em;
+}
+
+#__reader_view_overlay .rv-content hr {
+  border: none;
+  border-top: 1px solid var(--rv-rule);
+  margin: 2em 0;
+}
+
+#__reader_view_overlay .rv-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+  font-size: 0.9em;
+}
+#__reader_view_overlay .rv-content th,
+#__reader_view_overlay .rv-content td {
+  border: 1px solid var(--rv-rule);
+  padding: 0.5em 0.7em;
+  text-align: left;
+}
